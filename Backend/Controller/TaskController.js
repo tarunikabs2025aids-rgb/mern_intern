@@ -4,9 +4,9 @@ const Task = require('../Models/Task')
 // CREATE TASK
 const createTask = async (req, res,next) => {
     try {
-        const { title, description,status, priority } = req.body;
+        const { title, description,status, priority} = req.body;
 
-        const task = new Task({ title, description,status, priority });
+        const task = new Task({ title, description,status, priority, user: req.user._id });
         await task.save();
 
         res.status(201).json({
@@ -21,8 +21,7 @@ const createTask = async (req, res,next) => {
 // GET ALL TASKS
 const getTasks = async (req, res,next) => {
     try {
-        const tasks = await Task.find();
-
+        const tasks = await Task.find({ user: req.user._id })
         res.status(200).json({
             data: tasks
         });
@@ -34,7 +33,7 @@ const getTasks = async (req, res,next) => {
 // GET TASK BY ID
 const getTaskById = async (req, res,next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const task = await Task.findById(req.params.id,{user: req.user._id});
 
         if (!task) {
             return res.status(404).json({
@@ -57,6 +56,7 @@ const updateTask = async (req, res,next) => {
         const task = await Task.findByIdAndUpdate(
             req.params.id,
             req.body,
+            { user: req.user._id },
             { new: true, runValidators: true }
         );
 
@@ -78,7 +78,7 @@ const updateTask = async (req, res,next) => {
 // DELETE TASK
 const deleteTask = async (req, res,next) => {
     try {
-        const task = await Task.findByIdAndDelete(req.params.id);
+        const task = await Task.findByIdAndDelete(req.params.id,{user: req.user._id});
 
         if (!task) {
             return res.status(404).json({

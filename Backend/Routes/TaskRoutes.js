@@ -9,11 +9,14 @@ const {
     updateTask,
     deleteTask
 } = require('../Controller/TaskController');
+const { protect } = require('../middleware/authMiddleware');
 
-router.post('/create', createTask);
-router.get('/', getTasks);
-router.get('/:id', getTaskById);
-router.put('/:id', updateTask);
-router.delete('/:id', deleteTask);
+// Apply the protect middleware to all routes in this router
+
+router.post('/create',protect, createTask);
+router.get('/', protect, getTasks);
+router.get('/:id', protect, getTaskById);
+router.put('/:id', protect, updateTask);
+router.delete('/:id', protect, deleteTask);
 
 module.exports = router;

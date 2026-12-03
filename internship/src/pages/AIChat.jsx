@@ -1,0 +1,52 @@
+import { useState } from 'react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import { Button } from '@/components/ui/button'
+import API from '@/services/api'
+
+const AIChat = () => {
+    const [prompt, setPrompt] = useState('')
+    const [answer, setAnswer] = useState('')
+
+    const handleSubmit = async (event) => {
+        event.preventDefault()
+        if (!prompt.trim()) return
+
+        try {
+            setAnswer('')
+            const response = await API.post('/ai/ask', { prompt })
+            setAnswer(response.data.answer)
+        } catch (requestError) {
+            setAnswer(
+                requestError.response?.data?.message ||
+                requestError.response?.data?.error ||
+                requestError.message ||
+                'Something went wrong. Please try again.'
+            )
+        }
+    }
+
+    return (
+        <main className="mx-auto max-w-2xl space-y-4 p-6">
+            <h1 className="text-2xl font-bold">AI assistant</h1>
+            <form onSubmit={handleSubmit} className="space-y-3">
+                <textarea
+                    rows={4}
+                    value={prompt}
+                    onChange={(event) => setPrompt(event.target.value)}
+                    className="w-full rounded-md border border-gray-300 p-3"
+                    aria-label="Ask the AI assistant"
+                />
+                <Button type="submit">Ask AI</Button>
+            </form>
+            {answer && (
+                <section aria-live="polite">
+                    <h2 className="mb-2 text-xl font-semibold">AI response</h2>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{answer}</ReactMarkdown>
+                </section>
+            )}
+        </main>
+    )
+}
+
+export default AIChat

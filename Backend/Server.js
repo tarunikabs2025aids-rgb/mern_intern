@@ -1,3 +1,4 @@
+
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
@@ -5,17 +6,27 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const app = express();
-const errorHandler = require('./middleware/errorMiddleware');
 
+const errorHandler = require('./middleware/errorMiddleware');
 const connectDB = require('./Config/db');
+
 require('dotenv').config();
 
-// Middleware
+// ==================================
+// MIDDLEWARE
+// ==================================
+
 app.use(cors({
     origin: /^http:\/\/localhost:\d+$/
 }));
+
 app.use(helmet());
+
+// Parse incoming JSON requests
 app.use(express.json());
+
+// Parse URL-encoded requests
+app.use(express.urlencoded({ extended: true }));
 
 // Print response headers
 app.use((req, res, next) => {
@@ -25,14 +36,32 @@ app.use((req, res, next) => {
     next();
 });
 
-// Database connection
+// ==================================
+// DATABASE CONNECTION
+// ==================================
+
 connectDB();
+
+// ==================================
+// ROUTES
+// ==================================
+
+// Authentication routes
+app.use('/auth', require('./Routes/authRoutes'));
 
 // Task routes
 app.use('/task', require('./Routes/TaskRoutes'));
-app.use('/api', require('./Routes/uploadRoutes'));
 
-// Home routes
+// Upload routes
+app.use('/api', require('./Routes/uploadRoutes'));
+app.use('/ai', require('./Routes/aiRoutes'))
+app.get('/api', (req, res) => {
+  res.send('Get api working')
+})
+// ==================================
+// HOME ROUTES
+// ==================================
+
 app.get('/', (req, res) => {
     res.send('Get api working');
 });
@@ -40,8 +69,17 @@ app.get('/', (req, res) => {
 app.get('/api', (req, res) => {
     res.send('Get api working');
 });
+
+// ==================================
+// ERROR HANDLING
+// ==================================
+
 app.use(errorHandler);
-// Start server
+
+// ==================================
+// START SERVER
+// ==================================
+
 app.listen(3000, () => {
     console.log('Server running on port 3000');
 });
