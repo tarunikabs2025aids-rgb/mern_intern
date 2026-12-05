@@ -9,8 +9,11 @@ const app = express();
 
 const errorHandler = require('./middleware/errorMiddleware');
 const connectDB = require('./Config/db');
+const http=require('http');
+const {Server} = require('socket.io');
 
 require('dotenv').config();
+const initializeChatSocket = require('./sockets/chatSocket');
 
 // ==================================
 // MIDDLEWARE
@@ -41,6 +44,13 @@ app.use((req, res, next) => {
 // ==================================
 
 connectDB();
+const server=http.createServer(app);
+const io=new Server(server,{
+    cors:{
+        origin:'http://localhost:5173'
+    }
+});
+initializeChatSocket(io);
 
 // ==================================
 // ROUTES
@@ -73,13 +83,12 @@ app.get('/api', (req, res) => {
 // ==================================
 // ERROR HANDLING
 // ==================================
-
 app.use(errorHandler);
 
 // ==================================
 // START SERVER
 // ==================================
 
-app.listen(3000, () => {
+server.listen(3000, () => {
     console.log('Server running on port 3000');
 });

@@ -1,8 +1,15 @@
 const User = require('../Models/User');
+const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const databaseUnavailableMessage =
+    'Database unavailable. Check your MongoDB connection and Atlas Network Access list.';
 
 const register = async (req, res) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({ msg: databaseUnavailableMessage });
+    }
+
     try {
         const { name, email, password } = req.body;
         const existingUser = await User.findOne({ email });
@@ -23,9 +30,23 @@ const register = async (req, res) => {
             user
         });
     } catch (error) {
-        return res.status(500).json({
-            msg: 'registration failed',
-            error: error.message
+        console.error('Registration failed:', error);
+
+        if (error.code === 11000) {
+            return res.status(409).json({ msg: 'An account with this email already exists.' });
+        }
+
+        const databaseUnavailable =
+            error.name === 'MongooseServerSelectionError' ||
+            error.name === 'MongoNetworkError' ||
+            error.name === 'MongoNetworkTimeoutError' ||
+            mongoose.connection.readyState === 0 ||
+            mongoose.connection.readyState === 3;
+
+        return res.status(databaseUnavailable ? 503 : 500).json({
+            msg: databaseUnavailable
+                ? databaseUnavailableMessage
+                : 'Unable to create your account. Please try again.'
         });
     }
 };

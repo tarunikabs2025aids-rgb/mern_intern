@@ -8,6 +8,8 @@ import ProductDetails from './pages/ProductDetails'
 import Task from './pages/Task'
 import Login from './pages/Login'
 import AIChat from './pages/AIChat'
+import Chat from './pages/Chat'
+
 import Register from './components/ui/Register'
 const App = () => {
 
@@ -21,6 +23,7 @@ const App = () => {
                 <Link className="flex-1 text-center text-white hover:text-blue-100" to="/contact">Contact</Link>
                 <Link className="flex-1 text-center text-white hover:text-blue-100" to="/products">Products</Link>
                 <Link className="flex-1 text-center text-white hover:text-blue-100" to="/ai-chat">AI-Chat</Link>
+                <Link className="flex-1 text-center text-white hover:text-blue-100" to="/chat">Chat</Link>
                 <Link className="flex-1 text-center text-white hover:text-blue-100" to="/login">Log in</Link>
                 <Link className="flex-1 text-center text-white hover:text-blue-100" to="/register">Register</Link>
             </nav>
@@ -31,6 +34,7 @@ const App = () => {
                <Route path="/task" element={<Task/>}/>
                <Route path="/contact" element={<Contact />} />
                <Route path="/products" element={<Products />} />
+               <Route path="/chat" element={<Chat />} />
                <Route path="/productDetails/:id" element={<ProductDetails />} />
                <Route path="/productDetails" element={<div />} />
                <Route path="/login" element={<Login />} />
