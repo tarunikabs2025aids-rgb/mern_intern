@@ -1,6 +1,6 @@
 import axios from "axios"
 
 const api = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: "https://mern-intern-2-snxu.onrender.com",
 })
 export default api;
