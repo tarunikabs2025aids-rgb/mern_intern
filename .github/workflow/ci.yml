@@ -1,0 +1,33 @@
+name: CI Pipeline
+
+# 1. Triggers: When the workflow should run
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+# 2. Permissions: Restrict default token access for security
+permissions:
+  contents: read
+
+# 3. Jobs: Tasks that execute in parallel by default
+jobs:
+  build-and-test:
+    # The virtual machine environment to run on
+    runs-on: ubuntu-latest
+
+    # 4. Steps: Sequential commands or pre-built actions
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies and test
+        run: |
+          npm ci
+          npm test
