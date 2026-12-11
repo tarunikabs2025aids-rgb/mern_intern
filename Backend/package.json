@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "jest --runInBand",
-    "start": "node --watch Server"
+    "start": "node --watch Server",
+    "setup:vector-index": "node scripts/setupVectorIndex.js"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +25,7 @@
     "mongoose": "^9.13.1",
     "multer": "^2.5.0",
     "openai": "^7.68.0",
+    "pdf-parse": "^1.1.1",
     "socket.io": "^4.8.4"
   },
   "devDependencies": {

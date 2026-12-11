@@ -39,6 +39,7 @@ const App = () => {
                <Route path="/productDetails" element={<div />} />
                <Route path="/login" element={<Login />} />
                <Route path="/ai-chat" element={<AIChat />} />
+               <Route path="/pdf-chat" element={<AIChat initialMode="pdf" />} />
                <Route path="/register" element={<Register />} />
             </Routes>
         </>

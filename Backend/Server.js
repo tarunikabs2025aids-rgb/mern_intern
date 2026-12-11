@@ -65,6 +65,7 @@ app.use('/task', require('./Routes/TaskRoutes'));
 // Upload routes
 app.use('/api', require('./Routes/uploadRoutes'));
 app.use('/ai', require('./Routes/aiRoutes'))
+app.use('/api/pdf', require('./Routes/pdfChatRoutes'));
 app.get('/api', (req, res) => {
   res.send('Get api working')
 })
